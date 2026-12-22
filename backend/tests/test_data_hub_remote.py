@@ -151,8 +151,10 @@ def test_ciren_convierte_falla_de_red_en_error_saneado() -> None:
 
 def test_sync_remoto_actualiza_exitos_y_conserva_error_por_fuente() -> None:
     """El sync remoto es parcial: una fuente caída no borra éxitos previos."""
+    # Anterior a los review_before del manifiesto: con el reloj real las fuentes vencen solas.
+    today = datetime.date(2026, 8, 13)
     with _session() as db:
-        sync_data_hub(db, manifest_path=_MANIFEST, corpus_dir=_CORPUS_DIR)
+        sync_data_hub(db, manifest_path=_MANIFEST, corpus_dir=_CORPUS_DIR, today=today)
 
         def handler(request: httpx.Request) -> httpx.Response:
             if request.url.host == "agrometeorologia.cl":
@@ -180,7 +182,7 @@ def test_sync_remoto_actualiza_exitos_y_conserva_error_por_fuente() -> None:
             result = sync_remote_data_hub(
                 db,
                 manifest_path=str(_MANIFEST),
-                today=datetime.date(2026, 8, 13),
+                today=today,
                 client=client,
             )
 
@@ -197,6 +199,6 @@ def test_sync_remoto_actualiza_exitos_y_conserva_error_por_fuente() -> None:
         assert sources["ine_censo_agropecuario"].status == "healthy"
 
         # Recargar el corpus local no debe ocultar un error remoto reciente.
-        sync_data_hub(db, manifest_path=_MANIFEST, corpus_dir=_CORPUS_DIR)
+        sync_data_hub(db, manifest_path=_MANIFEST, corpus_dir=_CORPUS_DIR, today=today)
         assert sources["ciren_ide_minagri"].status == "error"
         assert sources["ciren_ide_minagri"].last_error_code == "http_status"
