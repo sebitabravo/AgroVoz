@@ -134,3 +134,57 @@ async def test_demo_preguntar_responde_sin_modelos_locales(
 
     assert response.status_code == 200
     assert response.json()["texto"] == "Hace 18°C en Traiguén."
+
+
+@pytest.mark.asyncio
+async def test_demo_responde_texto_cuando_piper_no_esta_instalado(
+    slim_client: AsyncClient, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Sin Piper la respuesta llega sin audio: la landing la lee con la voz del navegador."""
+
+    async def fake_response(_query: str, **_kwargs: object) -> tuple[str, str]:
+        return "La papa está a 670 pesos el kilo.", "precio"
+
+    monkeypatch.setattr("app.services.demo_service._generate_demo_response", fake_response)
+    monkeypatch.setitem(sys.modules, "piper", None)
+    monkeypatch.setitem(sys.modules, "piper.config", None)
+
+    response = await slim_client.post("/api/v1/demo/preguntar", json={"texto": "precio de la papa"})
+
+    assert response.status_code == 200
+    assert response.json()["texto"] == "La papa está a 670 pesos el kilo."
+    assert response.json()["audio_base64"] == ""
+
+
+@pytest.mark.asyncio
+async def test_demo_pide_texto_cuando_no_puede_transcribir(
+    slim_client: AsyncClient, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Sin Whisper ni ffmpeg el audio se rechaza con una salida útil, no con un 500."""
+
+    async def sin_whisper(*_args: object) -> str:
+        raise ModuleNotFoundError("faster_whisper")
+
+    monkeypatch.setattr("app.services.demo_service._transcribe_audio_base64", sin_whisper)
+
+    response = await slim_client.post("/api/v1/demo/preguntar", json={"texto": "", "audio_base64": "T2dnUw=="})
+
+    assert response.status_code == 400
+    assert "Escribe tu pregunta" in response.json()["detail"]
+
+
+def test_audio_temporal_usa_tmp_si_el_disco_es_de_solo_lectura(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Vercel solo permite escribir en /tmp; el chat no puede caerse por crear su carpeta."""
+    from app.services import audio_service
+
+    solo_lectura = tmp_path / "bundle"
+    solo_lectura.mkdir(mode=0o500)
+    monkeypatch.setattr(audio_service, "_AUDIO_TEMP_DIR", solo_lectura / "data" / "audio_temp")
+    monkeypatch.setattr(audio_service.tempfile, "gettempdir", lambda: str(tmp_path))
+
+    directorio = audio_service._get_audio_temp_dir()
+
+    assert directorio == tmp_path / "agrovoz_audio"
+    assert directorio.is_dir()

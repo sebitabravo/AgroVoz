@@ -31,7 +31,7 @@ describe("proxy de demo en Vercel", () => {
       ]),
     );
     expect(vercelConfig.rewrites?.find((r) => r.source === "/api/v1/weather")?.destination).toBe(
-      "https://agrovoz.sbravo.app/api/v1/weather",
+      "https://agrovoz-api.vercel.app/api/v1/weather",
     );
   });
 

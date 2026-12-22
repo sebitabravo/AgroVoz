@@ -11,6 +11,7 @@ import asyncio
 import logging
 import re
 import subprocess
+import tempfile
 import time
 import uuid
 from pathlib import Path
@@ -181,7 +182,13 @@ def validate_path_in_audio_dir(path: Path, audio_dir: Path) -> Path:
 
 def _get_audio_temp_dir() -> Path:
     """Devuelve el directorio de audio temporal, creandolo si no existe."""
-    _AUDIO_TEMP_DIR.mkdir(parents=True, exist_ok=True)
+    try:
+        _AUDIO_TEMP_DIR.mkdir(parents=True, exist_ok=True)
+    except OSError:
+        # Vercel monta el bundle en solo lectura: la única ruta escribible es /tmp.
+        fallback = Path(tempfile.gettempdir()) / "agrovoz_audio"
+        fallback.mkdir(parents=True, exist_ok=True)
+        return fallback
     return _AUDIO_TEMP_DIR
 
 
