@@ -1,6 +1,7 @@
 """Pruebas unitarias e integración del directorio agrícola por comuna."""
 
 import datetime
+from types import SimpleNamespace
 
 import pytest
 
@@ -8,6 +9,23 @@ from app.models.directorio_agricola import DirectorioAgricola
 from app.services.directorio_agricola_service import get_directorio_agricola
 from app.services.llm_keywords import _force_keyword_tool
 from app.services.llm_service import _execute_tool
+
+
+class _FechaFija(datetime.date):
+    """Fecha con ``today()`` fijo, dentro de la vigencia de las sedes de prueba."""
+
+    @classmethod
+    def today(cls) -> datetime.date:
+        return datetime.date(2026, 8, 16)
+
+
+@pytest.fixture(autouse=True)
+def _reloj_fijo(monkeypatch: pytest.MonkeyPatch) -> None:
+    """Evita que las sedes de prueba venzan con el paso del tiempo real."""
+    monkeypatch.setattr(
+        "app.services.directorio_agricola_service.datetime",
+        SimpleNamespace(date=_FechaFija),
+    )
 
 
 def _sede(

@@ -4,7 +4,7 @@ import asyncio
 import logging
 from collections.abc import Iterator
 from dataclasses import FrozenInstanceError
-from datetime import UTC, datetime, timedelta
+from datetime import UTC, datetime, timedelta, tzinfo
 from types import SimpleNamespace
 from unittest.mock import AsyncMock, MagicMock, patch
 from uuid import uuid4
@@ -602,8 +602,21 @@ class TestSaveDeliveredConsultation:
         close.assert_called_once()
 
 
+class _RelojFijo(datetime):
+    """Reloj detenido poco después de las filas sembradas, dentro del TTL."""
+
+    @classmethod
+    def now(cls, tz: tzinfo | None = None) -> datetime:
+        return datetime(2026, 7, 30, 13, tzinfo=UTC).astimezone(tz)
+
+
 class TestGetLatestConsultationContext:
     """Verifica el lector contextual acotado y sujeto a consentimiento."""
+
+    @pytest.fixture(autouse=True)
+    def _reloj_fijo(self, monkeypatch: pytest.MonkeyPatch) -> None:
+        """Las filas usan fechas fijas y el TTL las vencería con el reloj real."""
+        monkeypatch.setattr("app.services.consultation_history_service.datetime", _RelojFijo)
 
     def test_gate_apagado_no_abre_sesion(self) -> None:
         """El lector permanece stateless mientras el feature está apagado."""
