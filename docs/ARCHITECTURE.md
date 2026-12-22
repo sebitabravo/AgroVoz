@@ -13,11 +13,11 @@ canales poco accesibles.
 
 > **Qué corre dónde hoy.** El diagrama y flujo de abajo describen la
 > arquitectura completa (WhatsApp, Whisper, LLM local, Piper). El deploy
-> público vigente es la landing Astro en Vercel, que proxya `/api/v1/*` al
-> backend completo en `agrovoz.sbravo.app` (Docker; fast path determinista,
-> OpenRouter primario y Qwen/Whisper/Piper locales como fallback). El
-> subconjunto slim de Vercel (`vercel_demo.py`) quedó como diseño no
-> desplegado: ver decisión 34 más abajo.
+> público vigente son dos proyectos Vercel: la landing Astro, que proxya
+> `/api/v1/*`, y `agrovoz-api`, el subconjunto slim (`vercel_demo.py`) con
+> precios, clima y chat por fast path. No corre Whisper, Qwen ni Piper: la
+> demo pide texto y el navegador lee la respuesta. El backend completo en
+> `agrovoz.sbravo.app` ya no existe: ver decisión 34 más abajo.
 
 ## Diagrama de arquitectura
 
@@ -378,7 +378,7 @@ issues y documentación.
 | 9 | HTTP síncrono; sin WebSockets en el MVP. |
 | 10 | Número de WhatsApp como identidad; dashboard protegido con API key. |
 | 11 | Open-WA self-hosted para WhatsApp; QR, sesión, entrega y continuidad requieren E2E real autorizado. |
-| 12 | Dokploy/NAS/VPS fue la topología histórica; el deploy público actual es la landing en Vercel con proxy al backend completo en `agrovoz.sbravo.app` (ADR 34). |
+| 12 | Dokploy/NAS/VPS fue la topología histórica; el deploy público actual vive en Vercel (ADR 34). |
 | 13 | Un worker Uvicorn para evitar duplicar modelos pesados; el rendimiento objetivo requiere benchmark real. |
 | 14 | `consultations.is_test` separa datos sintéticos de las métricas. |
 | 15 | OpenRouter como fallback histórico; supersedido por ADR 32. |
@@ -400,7 +400,7 @@ issues y documentación.
 | 31 | OpenRouter acotado a demo web; entrada histórica supersedida por ADR 32. |
 | 32 | OpenRouter primero para lecturas con deadline total corto; Qwen local como fallback y escrituras siempre locales. |
 | 33 | Data Hub con procedencia, vigencia y fuentes conectadas/catalogadas; snapshots vencidos fallan cerrado. |
-| 34 | Deploy público actual: landing Astro en Vercel + backend completo Docker en `agrovoz.sbravo.app` vía rewrite same-origin; la app slim `vercel_demo.py` está diseñada pero no desplegada. |
+| 34 | Deploy público actual: landing Astro y API slim (`vercel_demo.py`, proyecto `agrovoz-api`) en Vercel, unidas por un rewrite same-origin. |
 
 > **Regla de evidencia:** tests locales y smoke HTTP no prueban por sí solos
 > WhatsApp autenticado, hardware 1 vCPU/4 GB, piloto productivo, backup

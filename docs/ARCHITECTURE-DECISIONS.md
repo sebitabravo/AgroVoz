@@ -378,3 +378,9 @@
     activo. Con ello, la topología de la decisión 12 (VPS/Dokploy propio) es
     de nuevo la que sostiene el backend público, y la voz de la demo no
     necesita el fallback `speechSynthesis` salvo cuando Piper falla.
+
+    **Estado realizado (actualización 2026-12-22):** el servidor de
+    `agrovoz.sbravo.app` ya no existe y su DNS tampoco, así que la demo
+    pública respondía 502. Se desplegó el slim como proyecto `agrovoz-api` y
+    la landing apunta a él. Hasta entonces el chat del slim fallaba con 500
+    porque la ausencia de Piper no se trataba como falta de audio.

@@ -199,7 +199,7 @@ async def _generate_demo_response(
             consulta_tipo=consulta_tipo,
         )
         logger.info("Proveedor LLM demo seleccionado — provider=%s", provider)
-    except (TimeoutError, RuntimeError, OSError, ValueError) as exc:
+    except (ImportError, TimeoutError, RuntimeError, OSError, ValueError) as exc:
         logger.error(
             "Error en generación LLM para demo — error=%s",
             type(exc).__name__,
@@ -223,7 +223,12 @@ async def process_demo_request(request: DemoPreguntaRequest) -> DemoRespuestaRes
     elif request.audio_base64:
         if request.historial:
             raise ValueError("El historial solo está disponible para consultas de texto")
-        query_text = await _transcribe_audio_base64(request.audio_base64, audio_temp_dir)
+        try:
+            query_text = await _transcribe_audio_base64(request.audio_base64, audio_temp_dir)
+        except (ImportError, OSError) as exc:
+            # El deploy slim no trae Whisper ni ffmpeg: se pide texto en vez de responder 500.
+            logger.warning("Demo sin transcripción disponible — error=%s", type(exc).__name__)
+            raise ValueError("No puedo procesar audio en esta demo. Escribe tu pregunta.") from exc
     else:
         raise ValueError("Debes enviar texto o audio")
 
@@ -241,7 +246,7 @@ async def process_demo_request(request: DemoPreguntaRequest) -> DemoRespuestaRes
     if response_text.strip():
         try:
             audio_base64 = await _synthesize_response(response_text, audio_temp_dir)
-        except (RuntimeError, ValueError, OSError) as exc:
+        except (ImportError, RuntimeError, ValueError, OSError) as exc:
             logger.warning(
                 "Demo TTS falló — error=%s",
                 type(exc).__name__,
