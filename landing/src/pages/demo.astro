@@ -16,7 +16,6 @@ const pageDescription = "Prueba AgroVoz desde el navegador. Escribe una pregunta
       <div class="demo-chat-layout">
         <div class="demo-chat-copy">
           <h1 class="h2">Prueba AgroVoz</h1>
-          <img src="/agricultor.webp" width="1200" height="350" alt="" class="demo-scene" />
           <p class="lede">
             Como una conversación de WhatsApp, pero con datos agrícolas oficiales.
             Escribe una pregunta y mira cómo responde.
@@ -742,13 +741,6 @@ const pageDescription = "Prueba AgroVoz desde el navegador. Escribe una pregunta
   conserven la apariencia de WhatsApp.
 -->
 <style is:global>
-  .demo-scene {
-    display: block;
-    width: 100%;
-    height: auto;
-    margin-block: 1.25rem;
-  }
-
   .demo-copy__eyebrow {
     display: inline-flex;
     align-items: center;
@@ -781,16 +773,13 @@ const pageDescription = "Prueba AgroVoz desde el navegador. Escribe una pregunta
     gap: clamp(3rem, 8vw, 8rem);
   }
 
+  .demo-chat-copy .h2 {
+    margin-bottom: 1.25rem;
+  }
+
   .demo-chat-copy {
     max-width: 480px;
     padding-bottom: 1.5rem;
-  }
-
-  .demo-scene {
-    display: block;
-    width: 100%;
-    height: auto;
-    margin-block: 1.25rem;
   }
 
   .demo-copy__eyebrow {

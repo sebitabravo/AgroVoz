@@ -1,7 +1,5 @@
 # AgroVoz
 
-![Un agricultor consulta su teléfono entre los cultivos del sur de Chile.](landing/public/agricultor.webp)
-
 **¿A cuánto está la papa en Santiago?** AgroVoz permite a pequeños agricultores chilenos consultar
 precios de ODEPA y pronósticos de Open-Meteo sin instalar otra aplicación.
 
