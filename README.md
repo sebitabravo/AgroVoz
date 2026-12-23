@@ -1,11 +1,11 @@
 # AgroVoz
 
-![Un agricultor consulta su teléfono entre los cultivos del sur de Chile.](docs/media/portada.webp)
+![Un agricultor consulta su teléfono entre los cultivos del sur de Chile.](landing/public/agricultor.webp)
 
 **¿A cuánto está la papa en Santiago?** AgroVoz permite a pequeños agricultores chilenos consultar
 precios de ODEPA y pronósticos de Open-Meteo sin instalar otra aplicación.
 
-[Probar la demo por texto](https://landing-three-orpin-53.vercel.app/#demo) · [Ver la arquitectura](docs/ARCHITECTURE.md)
+[Probar la demo por texto](https://landing-three-orpin-53.vercel.app/demo) · [Ver la arquitectura](docs/ARCHITECTURE.md)
 
 La demo pública usa una API liviana en Vercel. El servicio completo recibe mensajes y audios por
 WhatsApp, responde por voz y avisa de cambios de precio, heladas o lluvias extremas.
@@ -54,8 +54,7 @@ gigante: primero se protege la vigencia, la fuente y la utilidad del dato.
 - **Visión local:** ONNX Runtime CPU, modelo PlantVillage acotado y reglas INIA fail-closed
 - **CI/CD:** GitHub Actions (tests, lint, CodeQL, Docker smoke)
 
-Deploy público: landing y API se configuran como proyectos Vercel separados (`landing/` y `backend/`).
-La URL depende del proyecto Vercel activo y no se inventa en esta documentación.
+La landing y la API se despliegan como proyectos Vercel separados (`landing/` y `backend/`).
 
 ## Requisitos
 

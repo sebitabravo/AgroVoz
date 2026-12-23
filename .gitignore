@@ -52,7 +52,7 @@ audio/
 *.gif
 *.ico
 *.webp
-!docs/media/portada.webp
+!landing/public/agricultor.webp
 
 # ── Debug artifacts ─────────────────
 openwa-login

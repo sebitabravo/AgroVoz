@@ -12,32 +12,14 @@ const pageDescription = "Prueba AgroVoz desde el navegador. Escribe una pregunta
   {/* id="top": destino del skip link de Base.astro. Sin esto, "Saltar al
       contenido principal" no llevaba a ningun lado en esta pagina. */}
   <main id="top">
-    <!-- Hero alineado al patron del landing (Hero.astro): section + container,
-         eyebrow-pill + h1 + lede. La tipografia vive en global.css. -->
-    <section class="section" style="text-align:center">
-      <div class="container" style="max-width:1080px">
-        <span class="eyebrow-pill">
-          <span class="dot" aria-hidden="true" />
-          Demo interactiva
-        </span>
-        <h1 class="h1" style="margin-inline:auto">Habla con AgroVoz.</h1>
-        <p class="lede" style="margin:28px auto 0">
-          Como una conversación de WhatsApp, pero con datos agrícolas oficiales.
-          Escribe una pregunta y mira cómo responde.
-        </p>
-      </div>
-    </section>
-
     <section class="demo-chat-section" aria-label="Chat de demostración">
       <div class="demo-chat-layout">
         <div class="demo-chat-copy">
-          <span class="demo-copy__eyebrow">Así funciona</span>
-          <h2 class="h2" style="max-width:470px;margin:0 0 1.25rem">
-            Tu consulta entra como un mensaje. La respuesta también.
-          </h2>
-          <p class="lede" style="max-width:420px">
-            Prueba precios de ODEPA o el pronóstico de OpenMeteo. No necesitas
-            instalar una app ni crear una cuenta.
+          <h1 class="h2">Prueba AgroVoz</h1>
+          <img src="/agricultor.webp" width="1200" height="350" alt="" class="demo-scene" />
+          <p class="lede">
+            Como una conversación de WhatsApp, pero con datos agrícolas oficiales.
+            Escribe una pregunta y mira cómo responde.
           </p>
 
           <div class="demo-proof-list" aria-label="Características de la demo">
@@ -735,6 +717,7 @@ const pageDescription = "Prueba AgroVoz desde el navegador. Escribe una pregunta
   document.querySelectorAll<HTMLButtonElement>("[data-demo-prompt]").forEach((button) => {
     button.addEventListener("click", () => {
       if (loading) return;
+      form.scrollIntoView({ block: "nearest" });
       input.value = button.dataset.demoPrompt ?? "";
       sendBtn.disabled = input.value.trim().length === 0 || loading;
       form.dispatchEvent(new Event("submit"));
@@ -759,6 +742,13 @@ const pageDescription = "Prueba AgroVoz desde el navegador. Escribe una pregunta
   conserven la apariencia de WhatsApp.
 -->
 <style is:global>
+  .demo-scene {
+    display: block;
+    width: 100%;
+    height: auto;
+    margin-block: 1.25rem;
+  }
+
   .demo-copy__eyebrow {
     display: inline-flex;
     align-items: center;
@@ -781,7 +771,7 @@ const pageDescription = "Prueba AgroVoz desde el navegador. Escribe una pregunta
   .demo-chat-section {
     max-width: 1120px;
     margin: 0 auto;
-    padding: 0 2rem 6rem;
+    padding: 4rem 2rem 6rem;
   }
 
   .demo-chat-layout {
@@ -794,6 +784,13 @@ const pageDescription = "Prueba AgroVoz desde el navegador. Escribe una pregunta
   .demo-chat-copy {
     max-width: 480px;
     padding-bottom: 1.5rem;
+  }
+
+  .demo-scene {
+    display: block;
+    width: 100%;
+    height: auto;
+    margin-block: 1.25rem;
   }
 
   .demo-copy__eyebrow {
@@ -889,6 +886,7 @@ const pageDescription = "Prueba AgroVoz desde el navegador. Escribe una pregunta
   }
 
   .demo-device-wrap {
+    min-width: 0;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -897,7 +895,7 @@ const pageDescription = "Prueba AgroVoz desde el navegador. Escribe una pregunta
   .demo-device {
     position: relative;
     width: min(100%, 390px);
-    height: 750px;
+    height: clamp(600px, calc(100svh - 180px), 750px);
     padding: 10px;
     border: 1px solid #3a3d3b;
     border-radius: 48px;
@@ -1540,7 +1538,7 @@ const pageDescription = "Prueba AgroVoz desde el navegador. Escribe una pregunta
 
   @media (max-width: 900px) {
     .demo-chat-layout {
-      grid-template-columns: 1fr;
+      grid-template-columns: minmax(0, 1fr);
       gap: 2rem;
     }
 
@@ -1563,7 +1561,7 @@ const pageDescription = "Prueba AgroVoz desde el navegador. Escribe una pregunta
   }
 
   @media (max-width: 560px) {
-    .demo-chat-section { padding: 0 1rem 4rem; }
+    .demo-chat-section { padding: 2rem 1rem 4rem; }
     .demo-chat-copy .h2 { font-size: 2.15rem; }
     .demo-device {
       width: min(100%, 370px);
