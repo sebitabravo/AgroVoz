@@ -1,23 +1,23 @@
-# AgroVoz — Tu voz tiene el precio justo
+# AgroVoz
 
-> **Estado del proyecto:** demo de portfolio, mantenida por una sola persona
-> (verificable con `git shortlog -sne --all`). El piloto Crea INACAP y su
-> infraestructura (NAS + VPS) ya no están disponibles; el deploy vigente es
-> gratuito en Vercel con un backend slim (fast-path + OpenRouter, sin
-> Whisper/Qwen/Piper). Detalle completo en `docs/ARCHITECTURE.md` (decisión 34).
+![Un agricultor consulta su teléfono entre los cultivos del sur de Chile.](docs/media/portada.webp)
 
-Asistente de IA que responde por WhatsApp, diseñado para que pequeños agricultores chilenos accedan a precios agrícolas, clima y orientación agronómica acotada por reglas citadas, sin instalar aplicaciones.
+**¿A cuánto está la papa en Santiago?** AgroVoz permite a pequeños agricultores chilenos consultar
+precios de ODEPA y pronósticos de Open-Meteo sin instalar otra aplicación.
 
-El productor manda un audio y recibe una respuesta hablada con precios ODEPA sincronizados diariamente a las 06:00 y pronósticos de Open-Meteo actualizados. También puede escribir: el camino de texto salta Whisper y Piper, así que responde en ~100 ms contra los ~11 s del de voz. No siempre se puede mandar audio —lugar ruidoso, una reunión, mala señal—, así que el texto es una vía de entrada de primera clase, no un fallback.
+[Probar la demo por texto](https://landing-three-orpin-53.vercel.app/#demo) · [Ver la arquitectura](docs/ARCHITECTURE.md)
 
-Además de responder, avisa: alertas proactivas cuando el precio de un cultivo se mueve o cuando viene helada o lluvia extrema en la comuna del productor.
+La demo pública usa una API liviana en Vercel. El servicio completo recibe mensajes y audios por
+WhatsApp, responde por voz y avisa de cambios de precio, heladas o lluvias extremas.
+
+> El piloto Crea INACAP terminó. Su infraestructura de voz ya no está en línea. Para ejecutar
+> Whisper, Qwen y Piper hay que levantar el servicio completo. El cambio de despliegue y sus
+> límites están documentados en la decisión 34 de arquitectura.
 
 ## El ecosistema y los datos
 
-AgroVoz no trata al agricultor como alguien “atrasado”: el problema es que la
-información está fragmentada entre ODEPA, Open-Meteo, INIA, INDAP, CIREN e INE,
-con formatos, fechas y canales distintos. El Data Hub de AgroVoz ordena esas
-fuentes y las entrega por conversación:
+Los datos de ODEPA, Open-Meteo, INIA, INDAP, CIREN e INE llegan en formatos y fechas diferentes.
+AgroVoz conserva la procedencia de cada dato para poder explicar de dónde viene y cuándo se actualizó.
 
 - **Catálogo de procedencia:** institución, URL, cobertura, modo (`live`,
   `snapshot` o `database`), fecha de verificación y revisión.
