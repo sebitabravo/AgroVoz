@@ -22,6 +22,7 @@ describe("demo pública", () => {
     const container = await AstroContainer.create();
     const result = await container.renderToString(DemoPage);
 
+    expect(result).toContain('id="chat-form"');
     expect(result).toContain("demo-device");
     expect(result).toContain("chat-messages");
     expect(result).toContain('data-demo-prompt="¿A cuánto está la papa?"');
