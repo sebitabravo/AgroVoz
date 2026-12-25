@@ -25,3 +25,14 @@ test.each([
   const b = luminance(background);
   expect((Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05)).toBeGreaterThanOrEqual(4.5);
 });
+
+// Evita que un color fijo en la página deje sin efecto los valores verificados.
+test.each([
+  [".chat-date-divider span", "chat-divider-text"],
+  [".chat-bubble__time", "chat-time"],
+  [".chat-input::placeholder", "placeholder"],
+])("la demo aplica el color de %s", (selector, token) => {
+  const demo = readFileSync(new URL("../src/pages/demo.astro", import.meta.url), "utf8");
+  const rule = demo.split(selector + " {")[1]?.split("}")[0];
+  expect(rule).toContain(`color: var(--color-${token})`);
+});
