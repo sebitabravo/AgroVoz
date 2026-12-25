@@ -9,7 +9,7 @@
 @theme {
   --color-bg: #fbfaf7;
   --color-ink: #1c1e1a;
-  --color-muted: #7e827a;
+  --color-muted: #64695f;
   --color-line: #e8e7e0;
   --color-surface: #ffffff;
   --color-accent: #4f7d5a;
@@ -19,10 +19,10 @@
   /* Chat demo (mock de WhatsApp) y estados de error */
   --color-chat-bg: #e8e1d9;
   --color-chat-divider-bg: #e0d9ce;
-  --color-chat-divider-text: #6b6b6b;
-  --color-chat-time: #8696a0;
+  --color-chat-divider-text: #535851;
+  --color-chat-time: #526671;
   --color-chat-input-bar: #f0f2f5;
-  --color-placeholder: #a0a8ae;
+  --color-placeholder: #5f6c73;
   --color-danger: #c0392b;
   --color-danger-deep: #a93226;
   --color-danger-bg: #fff7f6;
